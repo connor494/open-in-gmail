@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Open in Gmail</title><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer">
+<style>:root{color-scheme:light dark}body{font:18px system-ui;text-align:center;padding:30vh 24px}a{display:block;margin:20px}</style>
+<p id="t">Opening Gmail</p><a id="app"></a><a id="web"></a>
+<script>
+const p=new URLSearchParams(location.hash.slice(1)),t=p.get('t')||'',a=p.get('a')||'',$=i=>document.getElementById(i);
+if(/^\d{15,20}$/.test(t)&&/^[\w.+-]+@[\w.-]+$/.test(a)){
+const g='googlegmail://conversation/?conversationID=thread-f:'+t+'&account='+a,w='https://mail.google.com/mail/?authuser='+a+'#all/thread-f:'+t;
+$('web').href=w;$('web').textContent='Open on the web';
+if(/iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1){$('app').href=g;$('app').textContent='Open in Gmail';setTimeout(()=>{location.href=g},60)}else location.replace(w)
+}else $('t').textContent='No email in this link'
+</script></html>
